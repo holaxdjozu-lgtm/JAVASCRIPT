@@ -1,0 +1,97 @@
+/* escritorio.css - Dashboard (Dark / Gamer) */
+:root{
+  --bg:#03060a;
+  --panel:#07111a;
+  --card:#0e1620;
+  --muted:#9bb0bd;
+  --accent:#00f0ff;
+  --accent-2:#b84dff;
+  --glass: rgba(255,255,255,0.02);
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family: "Inter", Arial, sans-serif;
+  background: linear-gradient(180deg, #02040a 0%, #041021 70%);
+  color:#e7f2f8;
+}
+
+/* container */
+.escritorio-container{ min-height:100vh; }
+
+/* header */
+.header{
+  background: linear-gradient(90deg, rgba(8,12,20,0.9), rgba(6,10,16,0.9));
+  border-bottom:1px solid rgba(255,255,255,0.03);
+  padding:18px 28px;
+  position:sticky;
+  top:0;
+  z-index:10;
+}
+.header-content{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+}
+.header h1{ font-size:18px; margin:0; display:flex; align-items:center; gap:10px }
+.user-info{ display:flex; align-items:center; gap:10px; }
+
+/* user badges */
+.user-name{ font-weight:600; color:#dff8ff; font-size:14px }
+.user-role{ background:linear-gradient(90deg,var(--accent),var(--accent-2)); padding:6px 10px; border-radius:8px; font-size:12px; color:#041217; font-weight:700 }
+
+/* header buttons */
+.btn-logout, .btn-back, .btn-add{
+  border: none;
+  padding:8px 12px;
+  border-radius:10px;
+  cursor:pointer;
+  color:#041217;
+  font-weight:700;
+  box-shadow: 0 8px 18px rgba(0,0,0,0.6);
+}
+.btn-logout{ background:linear-gradient(90deg,#ff5c7a,#ff7a9a) }
+.btn-back{ background:linear-gradient(90deg,#6db3ff,#4f6eff); color:#040b14 }
+.btn-add{ background:linear-gradient(90deg,#22d3ee,#b84dff) }
+
+/* main */
+.main-content{ padding:28px; max-width:1200px; margin:0 auto; }
+
+/* welcome */
+.welcome-section{ background:var(--card); padding:18px; border-radius:12px; box-shadow: 0 8px 30px rgba(0,0,0,0.6); margin-bottom:20px }
+.welcome-section h2{ margin:0 0 6px 0; font-size:18px }
+.welcome-section p{ margin:0; color:var(--muted) }
+
+/* cards grid */
+.cards-grid{
+  display:grid;
+  grid-template-columns: repeat(auto-fit,minmax(200px,1fr));
+  gap:18px;
+  margin-top:18px;
+}
+.card{
+  background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  padding:18px;
+  border-radius:12px;
+  text-align:center;
+  transition: transform .16s, box-shadow .16s;
+  cursor:pointer;
+  border:1px solid rgba(255,255,255,0.02);
+}
+.card:hover{ transform: translateY(-8px); box-shadow: 0 20px 60px rgba(0,0,0,0.7) }
+.card-icon{ font-size:34px; margin-bottom:8px }
+
+/* info grid */
+.session-info{ margin-top:22px; background:var(--card); padding:16px; border-radius:12px }
+.info-grid{ display:grid; grid-template-columns: repeat(auto-fit, minmax(160px,1fr)); gap:14px }
+.info-item{ background:var(--panel); padding:12px; border-radius:10px; color:var(--muted); border:1px solid rgba(255,255,255,0.02) }
+.info-item strong{ display:block; color:#cfeff5; margin-bottom:6px }
+
+/* small screens */
+@media (max-width:720px){
+  .header-content{ flex-direction:column; align-items:flex-start; gap:8px }
+  .user-info{ width:100%; justify-content:space-between }
+  .main-content{ padding:18px }
+}

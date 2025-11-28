@@ -1,0 +1,123 @@
+/* estilo.css - Login (Dark / Gamer) */
+:root{
+  --bg:#0b0f14;
+  --panel:#0f1720;
+  --muted:#9aa6b2;
+  --neon-cyan:#00f0ff;
+  --neon-magenta:#b84dff;
+  --accent:#22d3ee;
+  --glass: rgba(255,255,255,0.03);
+  --error:#ff4d6d;
+  --success:#29d08a;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background: linear-gradient(180deg, #020406 0%, #071017 60%);
+  color:#e6f0f5;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+
+/* center container */
+.container{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:24px;
+}
+
+/* card */
+.login-box{
+  width:360px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.015));
+  border:1px solid rgba(255,255,255,0.03);
+  padding:28px;
+  border-radius:14px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.6), 0 0 30px rgba(0,240,255,0.03);
+  backdrop-filter: blur(6px);
+  position:relative;
+  overflow:hidden;
+}
+
+/* neon header accent */
+.login-box::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  background: radial-gradient(600px 120px at -20% 10%, rgba(0,240,255,0.04), transparent 10%),
+              radial-gradient(400px 80px at 120% 90%, rgba(184,77,255,0.03), transparent 10%);
+}
+
+/* title */
+.login-box h1{
+  margin:0 0 18px 0;
+  font-size:20px;
+  letter-spacing:0.6px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+/* inputs */
+.input-group{margin-bottom:14px}
+.input-group label{
+  display:block;
+  font-size:13px;
+  color:var(--muted);
+  margin-bottom:6px;
+}
+.input-group input{
+  width:100%;
+  padding:12px 14px;
+  border-radius:10px;
+  background:var(--glass);
+  border:1px solid rgba(255,255,255,0.03);
+  color: #eaf6fb;
+  outline:none;
+  transition: box-shadow .18s, border-color .12s;
+  font-size:14px;
+}
+.input-group input:focus{
+  box-shadow: 0 4px 18px rgba(0,240,255,0.06);
+  border-color: rgba(0,240,255,0.35);
+}
+
+/* button */
+button{
+  width:100%;
+  padding:12px;
+  border-radius:10px;
+  border: none;
+  font-weight:600;
+  cursor:pointer;
+  background: linear-gradient(90deg, var(--neon-cyan), var(--neon-magenta));
+  color:#041217;
+  box-shadow: 0 8px 30px rgba(184,77,255,0.12), 0 2px 8px rgba(0,240,255,0.04);
+  transition: transform .12s, filter .12s;
+}
+button:hover{ transform: translateY(-3px); filter:brightness(1.05) }
+button:active{ transform: translateY(0) }
+
+/* message */
+.mensaje{
+  margin-top:12px;
+  font-size:14px;
+}
+.mensaje.error{ color: var(--error) }
+.mensaje.exito{ color: var(--success) }
+
+/* registro link */
+.registro-link{ margin-top:14px; text-align:center; color:var(--muted); font-size:13px }
+.registro-link a{ color:var(--neon-cyan); text-decoration:none; font-weight:600 }
+.registro-link a:hover{ text-decoration:underline }
+
+/* responsive */
+@media (max-width:420px){
+  .login-box{ width:100%; padding:20px; border-radius:12px }
+}

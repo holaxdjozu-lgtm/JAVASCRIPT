@@ -1,0 +1,174 @@
+/* usuario.css - Gestión y Modal (Dark / Gamer) */
+:root{
+  --bg:#02050a;
+  --card:#0b141d;
+  --muted:#98b0bb;
+  --accent:#00f0ff;
+  --accent-2:#b84dff;
+  --ok:#29d08a;
+  --err:#ff5c7a;
+  --glass: rgba(255,255,255,0.02);
+}
+
+/* reuse base layout */
+.escritorio-container{ min-height:100vh; background: linear-gradient(180deg,#030612,#06121a) }
+.header{ border-bottom:1px solid rgba(255,255,255,0.03) }
+
+/* usuarios section */
+.usuarios-section{ padding:22px; max-width:1200px; margin:0 auto; }
+.usuarios-section h2{ margin:0 0 12px 0 }
+
+/* stats */
+.usuarios-stats{ display:flex; gap:14px; flex-wrap:wrap; margin-bottom:16px }
+.stat-card{
+  background: linear-gradient(180deg, rgba(255,255,255,0.015), rgba(255,255,255,0.01));
+  padding:14px; border-radius:10px; min-width:140px; text-align:center; border:1px solid rgba(255,255,255,0.02)
+}
+.stat-card h3{ margin:0; color:#e8fbff }
+
+/* table */
+.tabla-container{ background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); padding:14px; border-radius:12px; border:1px solid rgba(255,255,255,0.03) }
+.tabla-usuarios{ width:100%; border-collapse:collapse; font-size:14px }
+.tabla-usuarios th, .tabla-usuarios td{ padding:12px 10px; text-align:left; color:#dff6fb }
+.tabla-usuarios thead th{ color:var(--muted); font-size:13px; border-bottom:1px solid rgba(255,255,255,0.03) }
+.tabla-usuarios tbody tr{ transition: background .12s, transform .12s }
+.tabla-usuarios tbody tr:hover{ background: rgba(0,240,255,0.03); transform: translateY(-2px) }
+
+/* badges */
+.badge{ display:inline-block; padding:6px 8px; border-radius:999px; font-weight:700; font-size:12px; color:#041217 }
+.badge-admin{ background: linear-gradient(90deg,var(--accent-2),#ff8ad6) }
+.badge-usuario{ background: linear-gradient(90deg,var(--accent),#22d3ee) }
+.badge-json{ background: rgba(255,255,255,0.04); color:#dff6fb }
+.badge-local{ background: rgba(184,77,255,0.06); color:#e9e1ff }
+
+/* modal */
+.modal{
+  display:none;
+  position:fixed;
+  inset:0;
+  background: rgba(2,4,8,0.6);
+  justify-content:center;
+  align-items:center;
+  z-index:9999;
+}
+.modal-content{
+  width:460px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border-radius:12px;
+  padding:18px;
+  border:1px solid rgba(255,255,255,0.03);
+  box-shadow:0 30px 80px rgba(0,0,0,0.8);
+}
+.modal-header{ display:flex; align-items:center; justify-content:space-between; margin-bottom:12px }
+.modal-header h2{ margin:0 }
+.close{ cursor:pointer; font-size:20px; color:var(--muted) }
+
+/* modal form */
+.modal-content .input-group{ margin-bottom:10px }
+.modal-buttons{ display:flex; gap:10px; justify-content:flex-end; margin-top:8px }
+.btn-cancelar, .btn-guardar{
+  padding:10px 12px; border-radius:8px; border:none; cursor:pointer; font-weight:700
+}
+.btn-cancelar{ background: rgba(255,255,255,0.03); color:var(--muted) }
+.btn-guardar{ background: linear-gradient(90deg,var(--accent),var(--accent-2)); color:#041217 }
+
+/* messages */
+.mensaje{ color:var(--muted); margin-top:6px }
+
+/* responsive */
+@media (max-width:520px){
+  .modal-content{ width:92% }
+  .usuarios-stats{ gap:10px }
+  .stat-card{ min-width:calc(33% - 10px) }
+}
+
+
+
+
+
+
+
+
+
+
+
+/* Fondo del modal */
+.modal {
+  display: none;
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.7);
+  display: flex; 
+  justify-content: center; 
+  align-items: center;
+  z-index: 9999;
+}
+
+/* Contenido del modal */
+.modal-content {
+  background: #0d0f16;
+  width: 420px;
+  max-width: 90%;
+  padding: 25px;
+  border-radius: 16px;
+  border: 2px solid #00d4ff;
+  box-shadow: 0 0 25px rgba(0,238,255,0.5);
+  color: #e3f6ff;
+  font-family: 'Arial', sans-serif;
+  animation: aparecer 0.3s ease;
+}
+
+/* Animación */
+@keyframes aparecer {
+  from { transform: scale(0.8); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+/* Header del modal */
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+.modal-header h2 { margin: 0; font-size: 1.4rem; color: #00f0ff; }
+.close { cursor: pointer; font-size: 26px; color: #6ce6ff; }
+.close:hover { color: #00eaff; transform: scale(1.2); transition: 0.2s; }
+
+/* Inputs */
+.input-group { margin-bottom: 12px; display: flex; flex-direction: column; }
+.input-group label { margin-bottom: 5px; font-size: 0.95rem; color: #bcdfff; }
+.input-group input, .input-group select {
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #00d4ff;
+  background: #0b141d;
+  color: #e3f6ff;
+  font-size: 0.95rem;
+}
+.input-group input::placeholder { color: #98b0bb; }
+.input-group select { appearance: none; }
+
+/* Mensaje de error/exito */
+.mensaje { margin-top: 6px; font-size: 0.9rem; }
+
+/* Botones */
+.modal-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 10px;
+}
+.btn-cancelar, .btn-guardar {
+  padding: 10px 15px;
+  border-radius: 10px;
+  font-weight: 700;
+  cursor: pointer;
+  border: none;
+  transition: 0.2s;
+}
+.btn-cancelar { background: rgba(255,255,255,0.05); color: #bcdfff; }
+.btn-cancelar:hover { background: rgba(255,255,255,0.1); }
+.btn-guardar { background: linear-gradient(90deg, #00f0ff, #b84dff); color: #041217; }
+.btn-guardar:hover { opacity: 0.9; }
